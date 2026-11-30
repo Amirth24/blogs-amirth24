@@ -1,0 +1,36 @@
+{{ define "main" }}
+<article class="section">
+  <div class="section__rule"></div>
+  <span class="section__index">entry</span>
+
+  <header class="post-header reveal">
+    <div class="eyebrow">
+      <span class="eyebrow__dash"></span>
+      <span class="eyebrow__label">{{ .Date.Format "2006.01.02" }}</span>
+    </div>
+
+    <h1 class="post-title">{{ .Title }}</h1>
+
+    {{ with .Description }}<p class="post-summary">{{ . }}</p>{{ end }}
+
+    <p class="post-meta">{{ .ReadingTime }} min read &middot; {{ .WordCount }} words</p>
+  </header>
+
+  <div class="prose reveal" style="transition-delay:80ms">
+    {{ .Content }}
+  </div>
+
+  {{ with .Params.tags }}
+  <div class="tag-row">
+    {{ range . }}<a class="tag" href="{{ (printf "/tags/%s/" (urlize .)) | relURL }}">{{ . }}</a>{{ end }}
+  </div>
+  {{ end }}
+
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="post-nav">
+    <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
+    <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

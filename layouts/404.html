@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="section">
+  <div class="section__rule"></div>
+  <span class="section__index">404</span>
+
+  <div class="reveal eyebrow">
+    <span class="eyebrow__dash"></span>
+    <span class="eyebrow__label">// not found</span>
+  </div>
+
+  <h1 class="reveal display display--hero" style="margin-top:1.5rem">
+    Nothing here.<br> <em>Yet</em>, anyway.
+  </h1>
+
+  <p class="reveal lead">That page does not exist, or it was never published.</p>
+
+  <div class="tag-row" style="margin-top:2.5rem">
+    <a class="tag" href="{{ "/" | relURL }}">home</a>
+    <a class="tag" href="{{ "/posts/" | relURL }}">writing</a>
+  </div>
+</section>
+{{ end }}

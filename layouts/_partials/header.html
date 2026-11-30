@@ -1,0 +1,21 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__id" href="{{ "/" | relURL }}">
+      <span class="site-header__name">{{ site.Params.headerName | default site.Title }}</span>
+      <span class="site-header__tagline">{{ site.Params.headerTagline | default site.Params.description }}</span>
+    </a>
+    <nav class="site-nav">
+      {{ range site.Menus.main }}
+      <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} class="is-active"{{ end }}>{{ .Name | lower }}</a>
+      {{ end }}
+      {{ with site.Params.headerStatus }}
+      <span class="site-header__status">
+        <span class="status-dot">
+          <span class="status-dot__ping"></span>
+          <span class="status-dot__core"></span>
+        </span>{{ . }}
+      </span>
+      {{ end }}
+    </nav>
+  </div>
+</header>

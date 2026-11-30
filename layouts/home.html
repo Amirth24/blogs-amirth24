@@ -1,0 +1,70 @@
+{{ define "main" }}
+
+<section class="section">
+  <div class="section__rule"></div>
+  <span class="section__index">hero</span>
+
+  <div class="reveal eyebrow" style="transition-delay:0ms">
+    <span class="eyebrow__dash"></span>
+    <span class="eyebrow__label">{{ site.Params.heroEyebrow }}</span>
+  </div>
+
+  <h1 class="reveal display display--hero" style="transition-delay:80ms;margin-top:1.5rem">
+    {{ site.Params.heroHeadline | safeHTML }}
+  </h1>
+
+  {{ with site.Params.heroLead }}
+  <p class="reveal lead" style="transition-delay:160ms">{{ . | safeHTML }}</p>
+  {{ end }}
+
+  {{ with site.Params.heroSub }}
+  <p class="reveal subhead" style="transition-delay:240ms">{{ . | safeHTML }}</p>
+  {{ end }}
+
+  {{ with site.Params.heroCards }}
+  <div class="reveal card-grid" style="transition-delay:320ms">
+    {{ range . }}<div class="card"><p>{{ . }}</p></div>{{ end }}
+  </div>
+  {{ end }}
+</section>
+
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ if $posts }}
+<section class="section">
+  <div class="section__rule"></div>
+  <span class="section__index">writing</span>
+
+  <h2 class="reveal display display--section">{{ site.Params.writingTitle | default "Writing" | safeHTML }}</h2>
+  {{ with site.Params.writingLead }}
+  <p class="reveal lead" style="transition-delay:80ms">{{ . | safeHTML }}</p>
+  {{ end }}
+
+  <p class="reveal label-mono" style="transition-delay:120ms;margin-top:3rem">
+    {{ len $posts }} {{ if eq (len $posts) 1 }}entry{{ else }}entries{{ end }}
+  </p>
+
+  <ol class="entry-list">
+    {{ range $i, $p := $posts }}
+    <li class="reveal" style="transition-delay:{{ mul (mod $i 5) 60 }}ms">
+      <a href="{{ $p.RelPermalink }}">
+        <div class="entry__head">
+          <span class="entry__idx">{{ printf "LOG-%02d" (sub (len $posts) $i) }}</span>
+          <h3 class="entry__title">{{ $p.Title }}</h3>
+        </div>
+        {{ with $p.Description }}<p class="entry__summary">{{ . }}</p>{{ end }}
+        <p class="entry__meta">
+          {{ $p.Date.Format "2006.01.02" }} &middot; {{ $p.ReadingTime }} min read
+        </p>
+      </a>
+      {{ with $p.Params.tags }}
+      <div class="tag-row">
+        {{ range . }}<a class="tag" href="{{ (printf "/tags/%s/" (urlize .)) | relURL }}">{{ . }}</a>{{ end }}
+      </div>
+      {{ end }}
+    </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}
+
+{{ end }}

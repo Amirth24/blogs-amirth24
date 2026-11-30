@@ -1,8 +1,7 @@
 baseURL = 'https://blogs.amirth24.in/'
 locale = 'en-us'
-title = "Amirth's Notes"
-theme = 'PaperMod'
-pagination.pagerSize = 10
+title = "Amirthanathan R"
+pagination.pagerSize = 20
 enableRobotsTXT = true
 buildDrafts = false
 buildFuture = false
@@ -12,34 +11,34 @@ buildExpired = false
   disableXML = true
 
 [params]
-  env = "production"
-  title = "Amirth's Notes"
-  description = "Notes on data engineering, infra, and whatever else is worth writing down."
-  keywords = ["blog", "data engineering", "infra", "notes"]
-  author = "Amirth"
-  defaultTheme = "light"
-  ShowShareButtons = false
-  ShowReadingTime = true
-  ShowWordCount = false
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowToc = true
-  TocOpen = false
-  comments = false
-  hidemeta = false
-  disableSpecial1stPost = true
-  disableScrollToTop = false
+  description = "Notes on systems, data infrastructure, and the things worth writing down."
+  keywords = ["data engineering", "infrastructure", "systems", "notes"]
+  author = "Amirthanathan R"
+  portfolioURL = "https://amirth24.in"
 
-  [params.homeInfoParams]
-    Title = "Hi, I'm Amirth"
-    Content = "I write about data engineering, infra, and things I learn along the way. This is my personal notes site, published from my own knowledge base."
+  # --- header -------------------------------------------------------------
+  headerName = "Amirthanathan R"
+  headerTagline = "Notes · Systems · Data"
+  headerStatus = "available"
 
-  [params.assets]
-    favicon = "favicon.png"
-    favicon16x16 = "favicon.png"
-    favicon32x32 = "favicon.png"
-    apple_touch_icon = "favicon.png"
+  # --- hero ---------------------------------------------------------------
+  heroEyebrow = "// notes & working memory"
+  heroHeadline = "I write things down.<br> <em>Clarity</em> is the reason, not the archive."
+  heroLead = "Working notes on data infrastructure, systems design, and the problems that only show up at scale."
+  heroSub = "Everything here starts as a note in my own knowledge base: things I worked through, got wrong the first time, or want to be able to find again. Published when it holds up, not when it's finished."
+  heroCards = [
+    "Written while the detail is fresh",
+    "Specific over general",
+    "Revised when I learn better"
+  ]
+
+  # --- writing section ----------------------------------------------------
+  writingTitle = "Writing"
+  writingLead = "Posts, in reverse order of when they were written."
+
+  # --- footer -------------------------------------------------------------
+  footerNote = "Published from a curated folder in my own notes. If something here is wrong or you want to argue with it, the email on the portfolio works."
+  footerSign = "— Amirthanathan R."
 
   [[params.socialIcons]]
     name = "github"
@@ -47,18 +46,18 @@ buildExpired = false
 
 [menu]
   [[menu.main]]
-    identifier = "posts"
-    name = "Posts"
+    identifier = "writing"
+    name = "writing"
     url = "/posts/"
     weight = 10
   [[menu.main]]
     identifier = "tags"
-    name = "Tags"
+    name = "tags"
     url = "/tags/"
     weight = 20
   [[menu.main]]
     identifier = "about"
-    name = "About"
+    name = "about"
     url = "/about/"
     weight = 30
 
@@ -68,10 +67,10 @@ buildExpired = false
       unsafe = true
   [markup.highlight]
     noClasses = false
-    style = "monokai"
+    style = "nord"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS"]
 
 [taxonomies]
   tag = "tags"

@@ -1,7 +1,11 @@
 # blogs-amirth24
 
 Personal notes site, published from a curated `Post/` directory in my Obsidian vault.
-Built with Hugo + PaperMod, deployed to GitHub Pages at blogs.amirth24.in.
+Built with Hugo and a custom theme (no external theme dependency), deployed to GitHub Pages at
+blogs.amirth24.in. The design intentionally mirrors the portfolio at amirth24.in: same tokens
+(`--color-ink/accent/brass/rule/base`), same fonts (Fraunces display, Spline Sans body,
+JetBrains Mono labels), same 768px measure, section-rule-with-punched-label pattern, and
+staggered reveal-on-scroll. Layouts live in `layouts/`, design system in `assets/css/main.css`.
 
 ## How it works
 
