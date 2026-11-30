@@ -29,6 +29,15 @@
   </div>
   {{ end }}
 
+  {{ with site.Params.replyEmail }}
+  <aside class="reply">
+    <p class="reply__text">
+      Think this is wrong, or worth arguing about?
+      <a href="mailto:{{ . }}?subject={{ $.Title | urlquery }}">Reply by email</a>.
+    </p>
+  </aside>
+  {{ end }}
+
   {{ if or .PrevInSection .NextInSection }}
   <nav class="post-nav">
     {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}

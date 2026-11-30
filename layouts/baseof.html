@@ -33,9 +33,7 @@
 <header class="masthead">
   <div class="masthead__inner">
     <div class="masthead__id">
-      <a class="masthead__name" href="{{ site.Params.portfolioURL }}">{{ site.Params.author }}</a>
-      <span class="masthead__sep">/</span>
-      <a class="masthead__here" href="{{ "/" | relURL }}">notes</a>
+      <a class="masthead__name" href="{{ site.Params.portfolioURL }}">{{ site.Params.author }} &#8599;</a>
     </div>
     <nav class="masthead__nav">
       {{ range site.Menus.main }}
@@ -51,9 +49,9 @@
 </main>
 
 <footer class="foot">
-  {{ with site.Params.footerSign }}<span>{{ . }}</span>{{ end }}
   {{ range site.Params.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
-  {{ with .OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">rss</a>{{ end }}
+  {{/* always the site feed: .OutputFormats is per-page and nil on posts */}}
+  {{ with site.Home.OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">rss</a>{{ end }}
 </footer>
 
 <script>

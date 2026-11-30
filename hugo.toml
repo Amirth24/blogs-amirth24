@@ -17,31 +17,27 @@ buildExpired = false
 
   intro = "Working notes on data infrastructure and systems: things I worked through, got wrong the first time, or want to be able to find again."
 
-  footerSign = "Amirthanathan R"
+  # end-of-post reply CTA. Blank this out to remove it.
+  replyEmail = "amirth300324@gmail.com"
 
+  # footer: only links that appear nowhere else (the name/portfolio is the masthead)
   [[params.links]]
     name = "github"
     url = "https://github.com/Amirth24"
-  [[params.links]]
-    name = "amirth24.in"
-    url = "https://amirth24.in"
 
 [menu]
+  # "posts" points at the home page: home IS the post list, so a separate
+  # /posts/ entry would be the same list under a second URL.
   [[menu.main]]
-    identifier = "writing"
-    name = "writing"
-    url = "/posts/"
+    identifier = "posts"
+    name = "posts"
+    url = "/"
     weight = 10
   [[menu.main]]
     identifier = "tags"
     name = "tags"
     url = "/tags/"
     weight = 20
-  [[menu.main]]
-    identifier = "about"
-    name = "about"
-    url = "/about/"
-    weight = 30
 
 [markup]
   [markup.goldmark]
