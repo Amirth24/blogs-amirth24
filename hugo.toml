@@ -18,7 +18,7 @@ buildExpired = false
   intro = "Working notes on data infrastructure and systems: things I worked through, got wrong the first time, or want to be able to find again."
 
   # end-of-post reply CTA. Blank this out to remove it.
-  replyEmail = "amirth300324@gmail.com"
+  replyEmail = "hi@amirth24.in"
 
   # footer: only links that appear nowhere else (the name/portfolio is the masthead)
   [[params.links]]
