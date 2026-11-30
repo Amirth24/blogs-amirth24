@@ -1,16 +1,8 @@
 {{ define "main" }}
-<article class="section">
-  <div class="section__rule"></div>
-  <span class="section__index">{{ .Title | lower }}</span>
-
-  <div class="reveal eyebrow">
-    <span class="eyebrow__dash"></span>
-    <span class="eyebrow__label">// {{ .Title | lower }}</span>
-  </div>
-
-  <h1 class="reveal display display--section" style="margin-top:1.5rem">{{ .Title }}</h1>
-
-  <div class="prose reveal" style="transition-delay:80ms;margin-top:2.5rem">
+<article class="post">
+  <h1 class="post__title">{{ .Title }}</h1>
+  <hr class="post__divider">
+  <div class="prose">
     {{ .Content }}
   </div>
 </article>

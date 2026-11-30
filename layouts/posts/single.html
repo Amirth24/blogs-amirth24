@@ -1,35 +1,38 @@
 {{ define "main" }}
-<article class="section">
-  <div class="section__rule"></div>
-  <span class="section__index">entry</span>
+<article class="post">
+  <p class="post__meta">{{ .Date.Format "2 January 2006" }} · {{ .ReadingTime }} min read</p>
 
-  <header class="post-header reveal">
-    <div class="eyebrow">
-      <span class="eyebrow__dash"></span>
-      <span class="eyebrow__label">{{ .Date.Format "2006.01.02" }}</span>
-    </div>
+  <h1 class="post__title">{{ .Title }}</h1>
 
-    <h1 class="post-title">{{ .Title }}</h1>
+  {{ with .Description }}<p class="post__summary">{{ . }}</p>{{ end }}
 
-    {{ with .Description }}<p class="post-summary">{{ . }}</p>{{ end }}
+  {{/* table of contents only earns its place on longer, well-sectioned posts.
+       Count rendered headings directly: .Fragments.Headings returns a nested
+       tree (len is 1 for a normal post), so it is useless as a count here. */}}
+  {{ $headings := len (findRE "<h[23][ >]" .Content) }}
+  {{ if and (gt .WordCount 600) (ge $headings 3) }}
+  <nav class="toc">
+    <p class="toc__label">Contents</p>
+    {{ .TableOfContents }}
+  </nav>
+  {{ end }}
 
-    <p class="post-meta">{{ .ReadingTime }} min read &middot; {{ .WordCount }} words</p>
-  </header>
+  <hr class="post__divider">
 
-  <div class="prose reveal" style="transition-delay:80ms">
+  <div class="prose">
     {{ .Content }}
   </div>
 
   {{ with .Params.tags }}
-  <div class="tag-row">
+  <div class="tags">
     {{ range . }}<a class="tag" href="{{ (printf "/tags/%s/" (urlize .)) | relURL }}">{{ . }}</a>{{ end }}
   </div>
   {{ end }}
 
   {{ if or .PrevInSection .NextInSection }}
   <nav class="post-nav">
-    <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
-    <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
   </nav>
   {{ end }}
 </article>

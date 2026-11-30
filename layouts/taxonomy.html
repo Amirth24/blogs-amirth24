@@ -1,19 +1,10 @@
 {{ define "main" }}
-<section class="section">
-  <div class="section__rule"></div>
-  <span class="section__index">tags</span>
-
-  <div class="reveal eyebrow">
-    <span class="eyebrow__dash"></span>
-    <span class="eyebrow__label">// index</span>
-  </div>
-
-  <h1 class="reveal display display--section" style="margin-top:1.5rem">{{ .Title }}</h1>
-
-  <div class="tag-row reveal" style="margin-top:3rem">
+<article class="post">
+  <h1 class="post__title">{{ .Title }}</h1>
+  <div class="tag-cloud">
     {{ range .Pages }}
-    <a class="tag" href="{{ .RelPermalink }}">{{ .Title }} · {{ len .Pages }}</a>
+    <a class="tag" href="{{ .RelPermalink }}">{{ .Title }} ({{ len .Pages }})</a>
     {{ end }}
   </div>
-</section>
+</article>
 {{ end }}

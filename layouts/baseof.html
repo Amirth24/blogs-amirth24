@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang | default "en" }}" class="no-js">
+<html lang="{{ site.Language.Lang | default "en" }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta name="author" content="{{ site.Params.author }}">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "favicon.png" | relURL }}">
@@ -15,6 +15,11 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta name="twitter:card" content="summary">
 
+  {{/* apply stored theme before first paint so there is no flash */}}
+  <script>
+  (function(){try{var t=localStorage.getItem('theme');if(t){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+  </script>
+
   {{ with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
@@ -22,32 +27,50 @@
   {{ with .OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{ end }}
-
-  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  {{ partial "header.html" . }}
 
-  <main>
-    {{ block "main" . }}{{ end }}
-  </main>
+<header class="masthead">
+  <div class="masthead__inner">
+    <div class="masthead__id">
+      <a class="masthead__name" href="{{ site.Params.portfolioURL }}">{{ site.Params.author }}</a>
+      <span class="masthead__sep">/</span>
+      <a class="masthead__here" href="{{ "/" | relURL }}">notes</a>
+    </div>
+    <nav class="masthead__nav">
+      {{ range site.Menus.main }}
+      <a href="{{ .URL | relURL }}"{{ if $.IsMenuCurrent "main" . }} class="is-active"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle>&#9681;</button>
+    </nav>
+  </div>
+</header>
 
-  {{ partial "footer.html" . }}
+<main class="wrap">
+  {{ block "main" . }}{{ end }}
+</main>
 
-  <script>
-  (function () {
-    var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(function (el) { el.classList.add('is-in'); });
-      return;
+<footer class="foot">
+  {{ with site.Params.footerSign }}<span>{{ . }}</span>{{ end }}
+  {{ range site.Params.links }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+  {{ with .OutputFormats.Get "rss" }}<a href="{{ .Permalink }}">rss</a>{{ end }}
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var btn = document.querySelector('[data-theme-toggle]');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var current = root.getAttribute('data-theme');
+    if (!current) {
+      current = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-    els.forEach(function (el) { io.observe(el); });
-  })();
-  </script>
+    var next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+})();
+</script>
 </body>
 </html>

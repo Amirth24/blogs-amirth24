@@ -1,37 +1,24 @@
 {{ define "main" }}
-<section class="section">
-  <div class="section__rule"></div>
-  <span class="section__index">{{ .Type }}</span>
+<article class="post">
+  <h1 class="post__title">{{ if eq .Kind "term" }}Tagged &ldquo;{{ .Title }}&rdquo;{{ else }}{{ .Title }}{{ end }}</h1>
 
-  <div class="reveal eyebrow">
-    <span class="eyebrow__dash"></span>
-    <span class="eyebrow__label">{{ if eq .Kind "term" }}tagged{{ else }}index{{ end }}</span>
-  </div>
-
-  <h1 class="reveal display display--section" style="margin-top:1.5rem">{{ .Title }}</h1>
-
-  {{ with .Content }}<div class="prose reveal" style="transition-delay:80ms">{{ . }}</div>{{ end }}
+  {{ with .Content }}<div class="prose" style="margin-top:1.5rem">{{ . }}</div>{{ end }}
 
   {{ $pages := .Pages }}
   {{ if $pages }}
-  <p class="reveal label-mono" style="margin-top:3rem">
-    {{ len $pages }} {{ if eq (len $pages) 1 }}entry{{ else }}entries{{ end }}
-  </p>
-
-  <ol class="entry-list">
-    {{ range $i, $p := $pages }}
-    <li class="reveal" style="transition-delay:{{ mul (mod $i 5) 60 }}ms">
-      <a href="{{ $p.RelPermalink }}">
-        <div class="entry__head">
-          <span class="entry__idx">{{ printf "LOG-%02d" (sub (len $pages) $i) }}</span>
-          <h3 class="entry__title">{{ $p.Title }}</h3>
-        </div>
-        {{ with $p.Description }}<p class="entry__summary">{{ . }}</p>{{ end }}
-        <p class="entry__meta">{{ $p.Date.Format "2006.01.02" }} &middot; {{ $p.ReadingTime }} min read</p>
+  <ul class="posts" style="margin-top:2.5rem">
+    {{ range $pages }}
+    <li>
+      <a href="{{ .RelPermalink }}">
+        <span class="posts__date">{{ .Date.Format "2 Jan 2006" }}</span>
+        <h2 class="posts__title">{{ .Title }}</h2>
+        {{ with .Description }}<p class="posts__summary">{{ . }}</p>{{ end }}
       </a>
     </li>
     {{ end }}
-  </ol>
+  </ul>
+  {{ else }}
+  <p class="posts__summary" style="margin-top:1.5rem">Nothing here yet.</p>
   {{ end }}
-</section>
+</article>
 {{ end }}

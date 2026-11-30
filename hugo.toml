@@ -1,7 +1,7 @@
 baseURL = 'https://blogs.amirth24.in/'
 locale = 'en-us'
-title = "Amirthanathan R"
-pagination.pagerSize = 20
+title = "Amirth's Notes"
+pagination.pagerSize = 25
 enableRobotsTXT = true
 buildDrafts = false
 buildFuture = false
@@ -11,38 +11,20 @@ buildExpired = false
   disableXML = true
 
 [params]
-  description = "Notes on systems, data infrastructure, and the things worth writing down."
-  keywords = ["data engineering", "infrastructure", "systems", "notes"]
+  description = "Notes on data infrastructure, systems, and things worth writing down."
   author = "Amirthanathan R"
   portfolioURL = "https://amirth24.in"
 
-  # --- header -------------------------------------------------------------
-  headerName = "Amirthanathan R"
-  headerTagline = "Notes · Systems · Data"
-  headerStatus = "available"
+  intro = "Working notes on data infrastructure and systems: things I worked through, got wrong the first time, or want to be able to find again."
 
-  # --- hero ---------------------------------------------------------------
-  heroEyebrow = "// notes & working memory"
-  heroHeadline = "I write things down.<br> <em>Clarity</em> is the reason, not the archive."
-  heroLead = "Working notes on data infrastructure, systems design, and the problems that only show up at scale."
-  heroSub = "Everything here starts as a note in my own knowledge base: things I worked through, got wrong the first time, or want to be able to find again. Published when it holds up, not when it's finished."
-  heroCards = [
-    "Written while the detail is fresh",
-    "Specific over general",
-    "Revised when I learn better"
-  ]
+  footerSign = "Amirthanathan R"
 
-  # --- writing section ----------------------------------------------------
-  writingTitle = "Writing"
-  writingLead = "Posts, in reverse order of when they were written."
-
-  # --- footer -------------------------------------------------------------
-  footerNote = "Published from a curated folder in my own notes. If something here is wrong or you want to argue with it, the email on the portfolio works."
-  footerSign = "— Amirthanathan R."
-
-  [[params.socialIcons]]
+  [[params.links]]
     name = "github"
     url = "https://github.com/Amirth24"
+  [[params.links]]
+    name = "amirth24.in"
+    url = "https://amirth24.in"
 
 [menu]
   [[menu.main]]
@@ -65,6 +47,9 @@ buildExpired = false
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
   [markup.highlight]
     noClasses = true
     style = "nord"
