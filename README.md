@@ -10,6 +10,9 @@ Built with Hugo + PaperMod, deployed to GitHub Pages at blogs.amirth24.in.
 3. When it's ready, set `status: ready`.
 4. Run the sync script here: `uv run --no-project python3 scripts/sync_vault_posts.py`
    This copies ready/published posts into `content/posts/` with Hugo-compatible frontmatter.
+   The vault path comes from the `OBSIDIAN_VAULT_PATH` env var (same one Hermes uses),
+   falling back to the default vault location if unset - set it in your shell/.env on a
+   new machine and nothing else here needs to change.
 5. Preview locally: `hugo server -D` then open http://localhost:1313
 6. Commit and push to `main` - GitHub Actions builds and deploys to GitHub Pages automatically.
 

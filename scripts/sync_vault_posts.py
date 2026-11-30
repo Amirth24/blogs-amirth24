@@ -3,17 +3,26 @@
 
 Usage: uv run --no-project python3 scripts/sync_vault_posts.py
 
-Source:  ~/Documents/hermes/vaults/knowledge_base/SecondBrain/Post/*.md
+Source:  $OBSIDIAN_VAULT_PATH/Post/*.md  (same env var the rest of the Hermes
+         setup uses for the vault; falls back to the default vault location
+         below if unset, so this still works with no config on the original
+         machine)
 Target:  content/posts/<slug>.md  (this Hugo project)
 
 Only files with frontmatter status: ready or status: published are synced.
 draft/template files (leading underscore, or status: draft) are skipped.
+
+To move this to another machine: set OBSIDIAN_VAULT_PATH in the shell/.env
+on that machine and nothing else here needs to change.
 """
+import os
 import re
 import sys
 from pathlib import Path
 
-VAULT_POST_DIR = Path.home() / "Documents/hermes/vaults/knowledge_base/SecondBrain/Post"
+DEFAULT_VAULT_PATH = "~/Documents/hermes/vaults/knowledge_base/SecondBrain"
+VAULT_PATH = Path(os.environ.get("OBSIDIAN_VAULT_PATH", DEFAULT_VAULT_PATH)).expanduser()
+VAULT_POST_DIR = VAULT_PATH / "Post"
 HUGO_CONTENT_DIR = Path(__file__).resolve().parent.parent / "content" / "posts"
 
 FRONTMATTER_RE = re.compile(r"^---\n(.*?\n)---\n(.*)$", re.DOTALL)
