@@ -17,7 +17,7 @@ buildExpired = false
   description = "Notes on data engineering, infra, and whatever else is worth writing down."
   keywords = ["blog", "data engineering", "infra", "notes"]
   author = "Amirth"
-  defaultTheme = "auto"
+  defaultTheme = "light"
   ShowShareButtons = false
   ShowReadingTime = true
   ShowWordCount = false
@@ -34,6 +34,12 @@ buildExpired = false
   [params.homeInfoParams]
     Title = "Hi, I'm Amirth"
     Content = "I write about data engineering, infra, and things I learn along the way. This is my personal notes site, published from my own knowledge base."
+
+  [params.assets]
+    favicon = "favicon.png"
+    favicon16x16 = "favicon.png"
+    favicon32x32 = "favicon.png"
+    apple_touch_icon = "favicon.png"
 
   [[params.socialIcons]]
     name = "github"

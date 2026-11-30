@@ -1,0 +1,111 @@
+/* Matches blogs.amirth24.in to the amirth24.in portfolio design language:
+   Fraunces (serif display) + Spline Sans (body) + JetBrains Mono (labels/meta),
+   muted teal accent, warm amber secondary accent, light editorial palette. */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Spline+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --theme: rgb(240, 241, 243);
+    --entry: rgb(255, 255, 255);
+    --primary: rgb(22, 24, 28);
+    --secondary: rgb(79, 84, 92);
+    --tertiary: rgb(212, 216, 221);
+    --content: rgb(79, 84, 92);
+    --code-bg: rgb(234, 236, 238);
+    --border: rgb(212, 216, 221);
+    --accent: rgb(42, 111, 104);
+    --accent-warm: rgb(184, 146, 46);
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --theme: rgb(20, 22, 25);
+    --entry: rgb(28, 31, 35);
+    --primary: rgb(228, 230, 232);
+    --secondary: rgb(154, 160, 168);
+    --tertiary: rgb(55, 60, 66);
+    --content: rgb(190, 195, 200);
+    --code-bg: rgb(36, 40, 45);
+    --border: rgb(55, 60, 66);
+    --accent: rgb(90, 170, 160);
+    --accent-warm: rgb(214, 176, 76);
+    color-scheme: dark;
+}
+
+body, .nav, .list, .post-content, .home-info {
+    font-family: "Spline Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.entry-hint-parent,
+.post-single h1.post-title,
+.post-entry .entry-header,
+.archive-year,
+.home-info .entry-header h1,
+article h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.post-title, .entry-hint-parent {
+    font-family: Fraunces, Georgia, serif;
+}
+
+.post-meta, .breadcrumbs, .post-tags, time, .readingtime,
+.tag-entry .entry-cover, footer, .social-icons {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    letter-spacing: 0.01em;
+}
+
+a {
+    color: var(--primary);
+}
+
+.header-nav a, .menu a {
+    font-family: "JetBrains Mono", monospace;
+}
+
+.header-nav a:hover, .menu a:hover, .menu .active {
+    color: var(--accent);
+}
+
+.post-entry:hover .entry-hint-parent,
+article:hover > h2,
+.entry-header h2:hover {
+    color: var(--accent);
+}
+
+.post-content a, .entry-content a {
+    color: var(--accent);
+    text-decoration-color: var(--tertiary);
+}
+
+.post-content a:hover {
+    color: var(--accent-warm);
+}
+
+.post-tags a,
+ul.terms-tags li a {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--accent);
+    background: transparent;
+}
+
+.post-tags a:hover {
+    background: var(--accent);
+    color: var(--entry);
+    border-color: var(--accent);
+}
+
+blockquote {
+    border-left: 2px solid var(--accent);
+}
+
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
