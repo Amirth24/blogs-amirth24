@@ -8,19 +8,21 @@
 :root {
   --color-ink: #16181c;
   --color-secondary: #4f545c;
-  --color-muted: #8a929c;
+  --color-muted: #636b74;        /* text-grade: 4.78:1 on base, passes WCAG AA */
+  --color-muted-soft: #8a929c;   /* decorative only: section index labels, dot */
   --color-rule: #d4d8dd;
   --color-base: #f0f1f3;
   --color-layer: #ffffff;
   --color-accent: #2a6f68;
-  --color-brass: #b8922e;
+  --color-brass: #b8922e;        /* borders/hover only, not text */
+  --color-brass-text: #9c7c27;   /* darker brass for the signature line */
 
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Spline Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --measure: 768px;
-  --header-h: 73px;
+  --read-measure: 60ch;   /* ~70 rendered chars in Spline Sans; ch under-measures here */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -43,8 +45,8 @@ a { color: inherit; text-decoration: none; }
 /* --- site header: fixed, rule underline, name + status dot ---------------- */
 
 .site-header {
-  position: fixed;
-  top: 0; left: 0; right: 0;
+  position: sticky;
+  top: 0;
   z-index: 50;
   border-bottom: 1px solid var(--color-rule);
   background: color-mix(in srgb, var(--color-base) 90%, transparent);
@@ -116,7 +118,7 @@ a { color: inherit; text-decoration: none; }
 
 /* --- section shell: rule + punched-in mono index -------------------------- */
 
-main { position: relative; padding-top: calc(var(--header-h) + 2.5rem); }
+main { position: relative; padding-top: 2.5rem; }
 
 .section {
   position: relative;
@@ -143,7 +145,7 @@ main { position: relative; padding-top: calc(var(--header-h) + 2.5rem); }
   font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-muted);
+  color: var(--color-muted-soft);
   background: var(--color-base);
   user-select: none;
 }
@@ -291,7 +293,7 @@ main { position: relative; padding-top: calc(var(--header-h) + 2.5rem); }
 
 /* --- post body (prose) ----------------------------------------------------- */
 
-.prose { color: var(--color-secondary); font-size: 1.0625rem; line-height: 1.75; }
+.prose { color: var(--color-secondary); font-size: 1.0625rem; line-height: 1.75; max-width: var(--read-measure); }
 .prose > * + * { margin-top: 1.5rem; }
 
 .prose h2, .prose h3, .prose h4 {
@@ -310,7 +312,11 @@ main { position: relative; padding-top: calc(var(--header-h) + 2.5rem); }
 .prose a:hover { color: var(--color-brass); border-color: var(--color-brass); }
 
 .prose strong { color: var(--color-ink); font-weight: 600; }
-.prose em { color: var(--color-accent); font-style: italic; }
+/* italic sits tight against the next word in Spline Sans; nudge it back out */
+.prose em { color: var(--color-accent); font-style: italic; padding-right: 0.08em; }
+
+/* code blocks must not force page-level horizontal scroll on mobile */
+.prose pre, .prose table { max-width: 100%; }
 
 .prose ul, .prose ol { padding-left: 1.25rem; }
 .prose li + li { margin-top: 0.5rem; }
@@ -372,7 +378,7 @@ main { position: relative; padding-top: calc(var(--header-h) + 2.5rem); }
   border-top: 1px solid var(--color-rule);
 }
 .site-footer__note { font-size: 1rem; line-height: 1.65; color: var(--color-secondary); margin: 0; max-width: 36rem; }
-.site-footer__sign { margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--color-brass); }
+.site-footer__sign { margin-top: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; color: var(--color-brass-text); }
 .site-footer__links { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1.5rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); }
 .site-footer__links a { transition: color 0.2s; }
 .site-footer__links a:hover { color: var(--color-ink); }
@@ -399,8 +405,11 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .section { padding: 4rem 1.25rem; }
   .section__rule, .section__index { left: 1.25rem; }
   .section__rule { right: 1.25rem; }
-  .site-header__inner { padding: 0.75rem 1.25rem; }
-  .site-header__name { font-size: 1.125rem; }
-  .site-nav { gap: 0.875rem; }
+  .site-header__inner { padding: 0.75rem 1.25rem; gap: 0.75rem; }
+  .site-header__name { font-size: 1rem; white-space: nowrap; }
+  .site-header__tagline { display: none; }   /* stops the 3-line header stack */
+  .site-nav { gap: 0.875rem; font-size: 0.7rem; }
+  .site-header__status { display: none; }    /* decorative; reclaim the row */
   .lead { font-size: 1.125rem; }
+  .prose pre { font-size: 0.75rem; padding: 1rem; }
 }
