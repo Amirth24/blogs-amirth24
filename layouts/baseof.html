@@ -13,7 +13,21 @@
   <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta name="twitter:card" content="summary">
+  {{/* Share card. Emitted only when the candidate file actually exists in
+       static/, so setting params.images before the asset lands cannot point a
+       crawler at a 404 — the tag simply appears the moment the file does.
+       Per-page `images` front matter wins over the site default. */}}
+  {{ $card := "" }}
+  {{ $candidates := .Params.images | default site.Params.images }}
+  {{ range $candidates }}
+    {{ if os.FileExists (printf "static/%s" .) }}{{ $card = . | absURL }}{{ end }}
+  {{ end }}
+  <meta name="twitter:card" content="{{ if $card }}summary_large_image{{ else }}summary{{ end }}">
+  {{ with $card }}
+  <meta property="og:image" content="{{ . }}">
+  <meta property="og:image:alt" content="{{ site.Title }} — {{ site.Params.description }}">
+  <meta name="twitter:image" content="{{ . }}">
+  {{ end }}
 
   {{/* apply stored theme before first paint so there is no flash */}}
   <script>
@@ -27,6 +41,8 @@
   {{ with .OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{ end }}
+
+  {{ partial "structured-data.html" . }}
 </head>
 <body>
 
