@@ -13,7 +13,48 @@
   <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta name="twitter:card" content="summary">
+  {{/* social preview image: per-post `image:` front matter, else the site default.
+       Absolute URL is required — relative og:image is silently ignored by most crawlers. */}}
+  {{ $ogImage := site.Params.ogImage | default "og-default.png" }}
+  {{ with .Params.image }}{{ $ogImage = . }}{{ end }}
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:image" content="{{ $ogImage | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
+  <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <meta name="twitter:image" content="{{ $ogImage | absURL }}">
+  {{ if .IsPage }}
+  {{/* JSON-LD is assembled as a map and emitted with jsonify so every value is
+       properly quoted/escaped. Hand-templated `"key": {{ .Value }}` produces an
+       unquoted token and invalid JSON. jsonify also escapes <, > and & as
+       \uXXXX, so a headline containing </script> cannot break out of the tag. */}}
+  {{ $desc := site.Params.description }}
+  {{ with .Description }}{{ $desc = . }}{{ end }}
+  {{ $author := dict "@type" "Person" "name" site.Params.author "url" (site.Params.portfolioURL | default site.BaseURL) }}
+  {{ $ld := dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $desc
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    "url" .Permalink
+    "image" ($ogImage | absURL)
+    "author" $author
+    "publisher" $author
+    "wordCount" .WordCount
+    "inLanguage" (site.Language.Locale | default "en-us")
+  }}
+  {{ with .Params.tags }}{{ $ld = merge $ld (dict "keywords" (delimit . ", ")) }}{{ end }}
+  {{/* jsonify escapes <, > and & to \uXXXX, so the JSON is safe to emit verbatim;
+       safeJS stops html/template from wrapping it in a JS string literal, which
+       would deliver a quoted string instead of an object to crawlers. */}}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+  {{ end }}
 
   {{/* apply stored theme before first paint so there is no flash */}}
   <script>

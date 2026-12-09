@@ -1,0 +1,40 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ site.Params.description }}</description>
+    <language>{{ site.Language.LanguageCode | default "en-us" }}</language>
+    {{ with site.Params.author }}<managingEditor>{{ . }}</managingEditor>{{ end }}
+    {{ with .OutputFormats.Get "rss" }}<atom:link href="{{ .Permalink }}" rel="self" type="application/rss+xml" />{{ end }}
+    <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
+    {{/* .Pages on the home page lists only top-level sections, so a feed built
+         from it emits ZERO items when every post lives in content/posts/.
+         RegularPagesRecursive walks into the sections and returns the posts. */}}
+    {{ range .RegularPagesRecursive.ByDate.Reverse }}
+    {{ if not .Date.IsZero }}
+    <item>
+      <title>{{ .Title | htmlEscape }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <description>{{ with .Description }}{{ . | htmlEscape }}{{ else }}{{ .Summary | plainify | truncate 300 | htmlEscape }}{{ end }}</description>
+      {{ range .Params.tags }}<category>{{ . | htmlEscape }}</category>{{ end }}
+      {{ with site.Params.author }}<author>hi@amirth24.in ({{ . }})</author>{{ end }}
+      {{/* full body: DEV.to / Hashnode / Medium importers render an excerpt stub
+           when this element is missing, so the feed must carry .Content.
+           safeHTML is required — without it html/template escapes the opening
+           <![CDATA[ to &lt;![CDATA[ and the wrapper is a no-op. Caveat: content
+           containing "]]>" would close the section early; verify_build.py
+           asserts the feed carries none. */}}
+      {{/* feed readers and dev.to's importer need absolute asset URLs, but the
+           markdown keeps site-relative paths so `hugo server` previews resolve
+           them locally; absolutise at feed-render time rather than in content. */}}
+      {{ $body := .Content }}
+      {{ $body = replaceRE `(src|href)="/` (printf `$1="%s/` (strings.TrimSuffix "/" site.BaseURL)) $body }}
+      {{ printf "<content:encoded><![CDATA[%s]]></content:encoded>" $body | safeHTML }}
+    </item>
+    {{ end }}
+    {{ end }}
+  </channel>
+</rss>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 260" width="1040" height="260" role="img">
+<title>Two scheduled jobs connected by one file: 09:00 triage, 09:05 writes last-briefing.md, 10:00 standup reads it</title>
+<rect width="1040" height="260" fill="#f7f7f5"/>
+<rect x="0" y="0" width="6" height="260" fill="#27655f"/>
+<text x="56" y="46" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.6" fill="#27655f">FIG. 1 — TWO JOBS, ONE FILE</text>
+<line x1="56" y1="150" x2="984" y2="150" stroke="#e2e1dd" stroke-width="2"/>
+<circle cx="150" cy="150" r="7" fill="#27655f"/>
+<text x="150" y="106" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" fill="#686e75">09:00</text>
+<text x="150" y="134" text-anchor="middle" font-family="Fraunces, 'Iowan Old Style', Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" fill="#1b1d20">triage</text>
+<text x="150" y="184" text-anchor="middle" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">sender + subject only</text>
+<text x="150" y="203" text-anchor="middle" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">archive = remove INBOX</text>
+<circle cx="520" cy="150" r="7" fill="#27655f"/>
+<text x="520" y="106" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" fill="#686e75">09:05</text>
+<text x="520" y="134" text-anchor="middle" font-family="Fraunces, 'Iowan Old Style', Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" fill="#1b1d20">one file</text>
+<text x="520" y="184" text-anchor="middle" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">last-briefing.md</text>
+<text x="520" y="203" text-anchor="middle" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">date checked before use</text>
+<circle cx="890" cy="150" r="7" fill="#27655f"/>
+<text x="890" y="106" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" fill="#686e75">10:00</text>
+<text x="890" y="134" text-anchor="middle" font-family="Fraunces, 'Iowan Old Style', Georgia, 'Times New Roman', serif" font-size="21" font-weight="600" fill="#1b1d20">standup</text>
+<text x="890" y="184" text-anchor="middle" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">mail + signals + roll call</text>
+<text x="890" y="203" text-anchor="middle" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">posted to #daily-standup</text>
+</svg>

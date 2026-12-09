@@ -4,6 +4,7 @@ date: 2026-12-09
 draft: false
 tags: ["hermes", "agents", "automation", "email"]
 description: "A scheduled agent now triages my inbox every morning. The rules that made it safe, the numbers, and the four things I got wrong first."
+image: og/inbox-agent-that-doesnt-delete.png
 ---
 
 My inbox had 1,201 messages in it. Not unread — just sitting there, because triage never wins against a queue that refills faster than you clear it. Gmail filters didn't help: they can sort by sender, but they can't answer "does this one need a decision from me?"
@@ -12,6 +13,11 @@ So I built an agent that runs at 9am, sorts mail into labels, archives what does
 
 Here's what made it work, and the four things I got wrong first.
 
+<figure>
+  <img src="/img/fig-3-before-after.svg" width="1040" height="250" loading="lazy" alt="Two horizontal bars comparing inbox size. Before: 1,201 messages fill the whole bar. After: 83 messages, a short segment about seven percent as long. A footnote reads: 0 deleted, read state untouched.">
+  <figcaption>FIG. 3 — 1,201 down to 83. Nothing deleted, read state untouched.</figcaption>
+</figure>
+
 ## Safety is a property of the tool layer, not the prompt
 
 The first decision was the important one: **no deletes, no read/unread changes.** Archive means "remove the `INBOX` label" and nothing else.
@@ -19,6 +25,11 @@ The first decision was the important one: **no deletes, no read/unread changes.*
 "I'll tell the model not to delete" is not a safety property — it's a wish. So I removed the capability instead. The connector's delete, trash, batch-delete and label-delete tools are disabled at the account level, and the rules forbid the `UNREAD` label outright, so the agent cannot change what you've read. It physically cannot delete a message. When it reports "nothing deleted", that's checkable, not a promise.
 
 The same reasoning applies to the audit trail: every group of archives is written to a log with counts and message IDs, and each group is re-queried afterwards to confirm zero remaining in the inbox. A run that says "archived 467" should be able to prove it, or the number is decoration.
+
+<figure>
+  <img src="/img/fig-2-keep-archive.svg" width="1040" height="400" loading="lazy" alt="Two columns. Left, stays in the inbox marked IMPORTANT: login and 2FA codes, money that needs action, real human mail, and deadlines. Right, archived to a label: newsletters and marketing to Newsletter, statements and receipts to personal-fin/statements, job alerts to Job-Alerts, vendor notifications to Tech/vendor. A footnote reads: ambiguous goes to a review bucket, never a guess.">
+  <figcaption>FIG. 2 — The split the rules encode: anything a code or a decision depends on stays; the rest gets a label.</figcaption>
+</figure>
 
 ## Cheap first, expensive almost never
 
@@ -47,6 +58,11 @@ The version that works answers one question — **what needs me today?** A date 
 The digest runs at 9am. A second job runs at 10am and opens a standup with the other agents. My first attempt assumed the 10am job would see the 9am job's output "injected as context". It doesn't work that way — jobs are separate sessions with separate context.
 
 So the 9am job now writes `last-briefing.md` with `DATE:` on the first line, and the 10am job reads that file, checks the date is today or yesterday, and falls back to querying the mailbox itself if the file is stale. A file with an explicit freshness check beats an assumption about shared memory every time.
+
+<figure>
+  <img src="/img/fig-1-two-jobs.svg" width="1040" height="260" loading="lazy" alt="Timeline with three points on a horizontal line. 09:00 triage: sender and subject only, archive means removing the INBOX label. 09:05 one file: last-briefing.md, date checked before use. 10:00 standup: mail plus signals plus roll call, posted to #daily-standup.">
+  <figcaption>FIG. 1 — Two jobs, one file. The 9am job leaves an artefact the 10am job can verify, instead of assuming shared context.</figcaption>
+</figure>
 
 Two more things bit me on delivery:
 
