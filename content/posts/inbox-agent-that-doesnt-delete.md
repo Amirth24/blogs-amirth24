@@ -11,7 +11,7 @@ My inbox had 1,201 messages in it. Not unread — just sitting there, because tr
 
 So I built an agent that runs at 9am, sorts mail into labels, archives what doesn't matter, and then writes me a briefing of the handful of things that do. It has archived over a thousand messages; the inbox is down to 83, every one of them deliberately kept.
 
-Here's what made it work, and the four things I got wrong first.
+Here's what made it work, and the things I got wrong first.
 
 <figure>
   <img src="/img/fig-3-before-after.svg" width="1040" height="250" loading="lazy" alt="Two horizontal bars comparing inbox size. Before: 1,201 messages fill the whole bar. After: 83 messages, a short segment about seven percent as long. A footnote reads: 0 deleted, read state untouched.">
