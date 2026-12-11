@@ -41,7 +41,7 @@ The label map stays deliberately shallow: `Newsletter`, `Job-Alerts`, `Tech/<ven
 
 ## Where it got it wrong
 
-Three judgment calls are worth writing down, because they're the ones that will recur:
+Three judgment calls and two delivery failures are worth writing down, because they're the ones that will recur:
 
 - **Signup confirmations vs login codes.** Welcome emails and "confirm your email" links are marketing; they get archived. Login and 2FA codes are the exact opposite — they stay in the inbox with `IMPORTANT`, because a code is worthless anywhere else.
 - **"Your credit report was accessed by…"** Genuinely ambiguous. It goes into a `review` bucket instead of a guess. Three runs later I still haven't decided — which is itself the answer: don't automate the call you haven't made yet.
