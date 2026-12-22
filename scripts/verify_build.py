@@ -156,7 +156,10 @@ check(rss_p.exists(), "public/index.xml exists")
 if rss_p.exists():
     raw = rss_p.read_text(encoding="utf-8")
     items = raw.count("<item>")
-    check(items >= 2, f"feed carries items (found {items})")
+    # one feed item per published post: count the built post pages instead of
+    # hard-coding a number, which broke the deploy when a stub post was removed
+    built = len([d for d in (ROOT / "posts").iterdir() if (d / "index.html").exists()])
+    check(built >= 1 and items == built, f"feed items ({items}) match built posts ({built})")
     check("<content:encoded>" in raw, "content:encoded present (dev.to import guard)")
     check("<![CDATA[" in raw, "content is wrapped in a real CDATA section")
     check("&lt;![CDATA[" not in raw, "CDATA opener is not escaped to &lt;![CDATA[")
