@@ -3,7 +3,7 @@ title: "Teaching an agent to clear 1,201 emails without deleting one"
 date: 2026-12-09
 draft: false
 tags: ["hermes", "agents", "automation", "email"]
-description: "A scheduled agent now triages my inbox every morning. The rules that made it safe, the numbers, and the four things I got wrong first."
+description: "A scheduled agent cut my inbox from 1,201 messages to 83 without deleting one — the safety rules, the numbers, and what I got wrong first."
 image: og/inbox-agent-that-doesnt-delete.png
 ---
 
@@ -11,7 +11,7 @@ My inbox had 1,201 messages in it. Not unread — just sitting there, because tr
 
 So I built an agent that runs at 9am, sorts mail into labels, archives what doesn't matter, and then writes me a briefing of the handful of things that do. It has archived over a thousand messages; the inbox is down to 83, every one of them deliberately kept.
 
-Here's what made it work, and the four things I got wrong first.
+Here's what made it work, and the things I got wrong first.
 
 <figure>
   <img src="/img/fig-3-before-after.svg" width="1040" height="250" loading="lazy" alt="Two horizontal bars comparing inbox size. Before: 1,201 messages fill the whole bar. After: 83 messages, a short segment about seven percent as long. A footnote reads: 0 deleted, read state untouched.">
@@ -41,7 +41,7 @@ The label map stays deliberately shallow: `Newsletter`, `Job-Alerts`, `Tech/<ven
 
 ## Where it got it wrong
 
-Three judgment calls are worth writing down, because they're the ones that will recur:
+Three judgment calls and two delivery failures are worth writing down, because they're the ones that will recur:
 
 - **Signup confirmations vs login codes.** Welcome emails and "confirm your email" links are marketing; they get archived. Login and 2FA codes are the exact opposite — they stay in the inbox with `IMPORTANT`, because a code is worthless anywhere else.
 - **"Your credit report was accessed by…"** Genuinely ambiguous. It goes into a `review` bucket instead of a guess. Three runs later I still haven't decided — which is itself the answer: don't automate the call you haven't made yet.
