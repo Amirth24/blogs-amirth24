@@ -103,11 +103,18 @@ if p.jsonld:
         print("        first 200 chars:", raw[:200])
 if isinstance(ld, dict):
     print("        " + json.dumps(ld, indent=2).replace("\n", "\n        "))
-    for k in ("@context", "@type", "headline", "description", "datePublished",
-              "url", "image", "author", "publisher", "keywords", "inLanguage", "wordCount"):
-        check(k in ld, f"field '{k}' present")
-    check(ld.get("author", {}).get("name") == "Amirthanathan R", "author.name correct")
-    check(str(ld.get("image", "")).startswith("https://"), "image absolute")
+    graph = ld.get("@graph", [ld])
+    nodes = {n.get("@id"): n for n in graph if isinstance(n, dict)}
+    check(ld.get("@context") == "https://schema.org", "@context is schema.org")
+    posts = [n for n in graph if n.get("@type") == "BlogPosting"]
+    check(len(posts) == 1, f"exactly one BlogPosting node (found {len(posts)})")
+    post = posts[0] if posts else {}
+    for k in ("@type", "headline", "description", "datePublished", "url", "image",
+              "author", "keywords", "inLanguage", "wordCount"):
+        check(k in post, f"field '{k}' present")
+    author = nodes.get(post.get("author", {}).get("@id"), post.get("author", {}))
+    check(author.get("name") == "Amirthanathan R", "author.name correct")
+    check(str(post.get("image", "")).startswith("https://"), "image absolute")
     check("</script" not in json.dumps(ld).lower(), "no script-close injection possible")
 
 print("\n== head metadata ==")
