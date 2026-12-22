@@ -18,9 +18,9 @@ buildExpired = false
   # Default share card for every URL on this site. The head template emits
   # og:image / twitter:image only when the file exists in static/, so declaring
   # the path before the asset lands cannot point a crawler at a 404 — the tags
-  # appear the moment static/images/og-default.png does. Per-post front matter
-  # `images` overrides this.
-  images = ["images/og-default.png"]
+  # appear the moment static/og-default.png does. Per-post front matter
+  # `image` (singular) overrides this.
+  images = ["og-default.png"]
 
   intro = "Working notes on data infrastructure and systems: things I worked through, got wrong the first time, or want to be able to find again."
 

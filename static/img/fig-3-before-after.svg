@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 250" width="1040" height="250" role="img">
+<title>Inbox size before and after the backlog pass: 1,201 messages down to 83</title>
+<rect width="1040" height="250" fill="#f7f7f5"/>
+<rect x="0" y="0" width="6" height="250" fill="#27655f"/>
+<text x="56" y="46" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.6" fill="#27655f">FIG. 3 — INBOX, BEFORE AND AFTER</text>
+<text x="56" y="92" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">before — 1,201 messages</text>
+<rect x="56" y="100" width="764" height="18" fill="none" stroke="#e2e1dd"/>
+<rect x="56" y="100" width="764.0" height="18" fill="#e2e1dd"/>
+<text x="56" y="154" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#474c52">after — 83 messages, all kept on purpose</text>
+<rect x="56" y="162" width="764" height="18" fill="none" stroke="#e2e1dd"/>
+<rect x="56" y="162" width="52.8" height="18" fill="#27655f"/>
+<text x="984" y="224" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5" fill="#686e75">0 deleted · read state untouched</text>
+</svg>

@@ -35,9 +35,11 @@
     "author" (dict "@id" "https://amirth24.in/#person")
     "isPartOf" (dict "@id" (printf "%s#blog" site.BaseURL))
     "inLanguage" (site.Language.Lang | default "en")
+    "wordCount" .WordCount
   }}
+  {{ with .Params.tags }}{{ $posting = merge $posting (dict "keywords" (delimit . ", ")) }}{{ end }}
   {{ with .Description }}{{ $posting = merge $posting (dict "description" .) }}{{ end }}
-  {{ $candidates := .Params.images | default site.Params.images }}
+  {{ $candidates := cond (isset .Params "image") (slice .Params.image) site.Params.images }}
   {{ range $candidates }}
     {{ if os.FileExists (printf "static/%s" .) }}
       {{ $posting = merge $posting (dict "image" (. | absURL)) }}

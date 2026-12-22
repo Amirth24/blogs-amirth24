@@ -13,20 +13,30 @@
   <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
   <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  {{/* Share card. Emitted only when the candidate file actually exists in
-       static/, so setting params.images before the asset lands cannot point a
-       crawler at a 404 — the tag simply appears the moment the file does.
-       Per-page `images` front matter wins over the site default. */}}
-  {{ $card := "" }}
-  {{ $candidates := .Params.images | default site.Params.images }}
-  {{ range $candidates }}
-    {{ if os.FileExists (printf "static/%s" .) }}{{ $card = . | absURL }}{{ end }}
+  {{/* Share card: per-post `image` front matter (singular) wins, else the first
+       existing file in site.Params.images. A post that declares an image which
+       is not in static/ fails the build instead of shipping a 404 or a silent
+       downgrade to a small card. */}}
+  {{ $img := "" }}
+  {{ with .Params.image }}
+    {{ if not (os.FileExists (printf "static/%s" .)) }}{{ errorf "image %q is declared but missing from static/ (%s)" . $.Permalink }}{{ end }}
+    {{ $img = . }}
+  {{ else }}
+    {{ range site.Params.images }}{{ if os.FileExists (printf "static/%s" .) }}{{ $img = . }}{{ end }}{{ end }}
   {{ end }}
-  <meta name="twitter:card" content="{{ if $card }}summary_large_image{{ else }}summary{{ end }}">
-  {{ with $card }}
-  <meta property="og:image" content="{{ . }}">
-  <meta property="og:image:alt" content="{{ site.Title }} — {{ site.Params.description }}">
-  <meta name="twitter:image" content="{{ . }}">
+  {{ $title := cond .IsHome site.Title .Title }}
+  {{ $alt := cond .IsHome (printf "%s — %s" site.Title site.Params.description) .Title }}
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta name="twitter:card" content="{{ if $img }}summary_large_image{{ else }}summary{{ end }}">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  {{ with $img }}
+  <meta property="og:image" content="{{ . | absURL }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ $alt }}">
+  <meta name="twitter:image" content="{{ . | absURL }}">
+  <meta name="twitter:image:alt" content="{{ $alt }}">
   {{ end }}
 
   {{/* apply stored theme before first paint so there is no flash */}}

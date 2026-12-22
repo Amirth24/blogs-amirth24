@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 400" width="1040" height="400" role="img">
+<title>What stays in the inbox under IMPORTANT, and what is archived to a label</title>
+<rect width="1040" height="400" fill="#f7f7f5"/>
+<rect x="0" y="0" width="6" height="400" fill="#27655f"/>
+<text x="56" y="46" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.6" fill="#27655f">FIG. 2 — WHAT STAYS, WHAT MOVES</text>
+<line x1="520" y1="88" x2="520" y2="344" stroke="#e2e1dd" stroke-width="1"/>
+<text x="480" y="116" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.4" fill="#27655f">STAYS IN INBOX · IMPORTANT</text>
+<text x="480" y="158" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">login / 2FA codes</text>
+<text x="480" y="176" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">worthless anywhere but the inbox</text>
+<text x="480" y="204" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">money that needs action</text>
+<text x="480" y="222" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">unpaid bills, overage alerts</text>
+<text x="480" y="250" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">real human mail</text>
+<text x="480" y="268" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">work, recruiters, onboarding</text>
+<text x="480" y="296" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">deadlines</text>
+<text x="480" y="314" text-anchor="end" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">assessments, appointments</text>
+<text x="560" y="116" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="12" letter-spacing="1.4" fill="#686e75">ARCHIVED TO A LABEL</text>
+<text x="560" y="158" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">newsletters, marketing</text>
+<text x="560" y="176" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">→ Newsletter</text>
+<text x="560" y="204" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">statements, receipts</text>
+<text x="560" y="222" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">→ personal-fin/statements</text>
+<text x="560" y="250" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">job alerts</text>
+<text x="560" y="268" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">→ Job-Alerts</text>
+<text x="560" y="296" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#1b1d20">vendor notifications</text>
+<text x="560" y="314" text-anchor="start" font-family="'Spline Sans', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#686e75">→ Tech/&lt;vendor&gt;</text>
+<text x="520" y="378" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="11.5" fill="#7d621f">ambiguous → review bucket, never a guess</text>
+</svg>

@@ -297,6 +297,48 @@ a { color: inherit; text-decoration: none; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 .prose img { max-width: 100%; height: auto; border-radius: 4px; }
 
+/* figures. A diagram set to the 34rem reading measure loses the thing that makes
+   it worth drawing, so figure images break the measure out to the 44rem page
+   width — keeping the prose's left edge and taking the extra 5rem on each side.
+   Captions stay in the reading column's type: mono, meta colour. */
+.prose figure { margin: 2.5rem 0; }
+.prose figure img,
+.prose figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+.prose figcaption {
+  margin-top: 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--meta);
+  text-wrap: pretty;
+}
+@media (min-width: 48rem) {
+  .prose figure {
+    width: var(--wide);
+    max-width: none;
+    margin-left: calc((var(--measure) - var(--wide)) / 2);
+  }
+}
+/* On a phone the diagram would shrink to a third of its size and the labels
+   inside it become unreadable, so it keeps a legible minimum width and the
+   figure scrolls sideways — the same treatment .prose table already gets. */
+@media (max-width: 47.999rem) {
+  .prose figure {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .prose figure img,
+  .prose figure svg { min-width: 32rem; }
+  .prose figcaption { min-width: 0; }
+}
+
 .prose table { width: 100%; max-width: 100%; border-collapse: collapse; font-size: 0.9375rem; display: block; overflow-x: auto; }
 .prose th, .prose td { border-bottom: 1px solid var(--rule); padding: 0.5rem 0.75rem; text-align: left; }
 .prose th { color: var(--ink); font-weight: 600; }
