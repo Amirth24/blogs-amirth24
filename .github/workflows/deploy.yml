@@ -28,6 +28,8 @@ jobs:
           extended: true
       - name: Build
         run: hugo --minify
+      - name: Verify built output
+        run: python3 scripts/verify_build.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
