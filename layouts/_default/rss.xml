@@ -32,6 +32,9 @@
            them locally; absolutise at feed-render time rather than in content. */}}
       {{ $body := .Content }}
       {{ $body = replaceRE `(src|href)="/` (printf `$1="%s/` (strings.TrimSuffix "/" site.BaseURL)) $body }}
+      {{/* dev.to's importer drops SVG images, so the feed links the 2x PNG twin of
+           each figure (scripts/render_figure_pngs.py); the site keeps the SVGs. */}}
+      {{ $body = replaceRE `(src=\"[^\"]*/img/fig-[^\"]*)\.svg\"` `$1.png"` $body }}
       {{ printf "<content:encoded><![CDATA[%s]]></content:encoded>" $body | safeHTML }}
     </item>
     {{ end }}

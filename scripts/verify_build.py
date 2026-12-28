@@ -168,7 +168,12 @@ if rss_p.exists():
     check("<guid" in raw, "guid present")
     item = raw.split("<item>")[1] if "<item>" in raw else ""
     check("<figure>" in item, "figures present inside the feed item body")
-    check("fig-1-two-jobs.svg" in item, "feed carries absolute figure URLs")
+    check("fig-1-two-jobs.png" in item, "feed carries absolute figure URLs (PNG twins)")
+    srcs = re.findall(r'src="(https://[^"]+/img/[^"]+)"', item)
+    check(bool(srcs) and all(s.endswith((".png", ".jpg", ".jpeg")) for s in srcs),
+          f"feed images are raster, not SVG ({len(srcs)} found)")
+    missing = [s for s in srcs if not (ROOT / "img" / s.rsplit("/", 1)[1]).exists()]
+    check(not missing, f"every feed image exists in the build ({missing or 'all present'})")
     m = re.search(r"<content:encoded><!\[CDATA\[(.*?)\]\]></content:encoded>", raw, re.S)
     check(m is not None, "content:encoded uses <![CDATA[...]]> exactly")
     if m:
